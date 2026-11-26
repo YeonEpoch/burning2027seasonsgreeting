@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>偶然と想像 | 然时 2027年度日历set — 概念预告</title>
+
+  <!-- Google Fonts: Shippori Mincho, Cormorant Garamond, IBM Plex Mono, Noto Serif SC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@400;500&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cinema-matte': '#070606',
+            'editorial-grey': '#C8C6C2',
+            'editorial-ink': '#1B1A18',
+            'aged-gold': '#C8A97E',
+            'cream-paper': '#F2ECE1',
+            'muted-ash': '#857E73',
+          },
+          fontFamily: {
+            'jp-serif': ['"Shippori Mincho"', '"Noto Serif SC"', 'serif'],
+            'sc-serif': ['"Noto Serif SC"', '"Shippori Mincho"', '"Songti SC"', 'serif'],
+            'en-serif': ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            'mono-meta': ['"IBM Plex Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ============================================================
+       BASE VIEWPORT & NON-SCROLLING 9:16 PORTRAIT STAGE
+       ============================================================ */
+    :root {
+      --bg-outer: #070606;
+      --bg-editorial: #C8C6C2;
+      --ink-editorial: #1B1A18;
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100svh;
+      overflow: hidden;
+      background-color: var(--bg-outer);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overscroll-behavior: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Mobile-first 9:16 Stage Frame centered on desktop */
+    .cinema-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100svh;
+      margin: 0 auto;
+      overflow: hidden;
+      background-color: var(--bg-editorial);
+      box-shadow: 0 0 92px rgba(0, 0, 0, 0.92);
+    }
+
+    @media (min-width: 441px) {
+      .cinema-stage {
+        border-left: 1px solid rgba(200, 169, 126, 0.12);
+        border-right: 1px solid rgba(200, 169, 126, 0.12);
+      }
+    }
+
+    /* ============================================================
+       BOTTOM EDITORIAL GREY LAYER & FAINT BLURRED LITERARY WALLPAPER
+       ============================================================ */
+    .bottom-editorial-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-color: var(--bg-editorial);
+      background-image:
+        radial-gradient(ellipse at 50% 46%, rgba(226, 224, 220, 0.28) 0%, rgba(182, 179, 174, 0.56) 100%);
+      overflow: hidden;
+    }
+
+    /* Ultra-subtle matte paper texture overlay */
+    .editorial-paper-grain {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Full-bleed faint blurred typographic wallpaper (opacity 0.085, blur 1.2px) */
+    .literary-bg-wall {
+      position: absolute;
+      inset: -16px;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+      color: #1B1A18;
+      opacity: 0.085;
+      filter: blur(1.2px);
+      -webkit-filter: blur(1.2px);
+      font-size: 11px;
+      line-height: 2.05;
+      letter-spacing: 0.06em;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      word-break: break-word;
+    }
+
+    .literary-bg-wall .lit-en {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+    }
+
+    .literary-bg-wall .lit-jp {
+      font-family: 'Shippori Mincho', 'Noto Serif SC', serif;
+      font-size: 10.5px;
+    }
+
+    .literary-bg-wall .lit-sep {
+      opacity: 0.55;
+      margin: 0 0.36em;
+    }
+
+    /* Foreground crisp reveal typography on matte grey */
+    .reveal-copy {
+      position: relative;
+      z-index: 3;
+      color: var(--ink-editorial);
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* ============================================================
+       WEBGL BURNING PAPER CANVAS & 2D PARTICLE OVERLAY
+       ============================================================ */
+    #burnGlCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 10;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* ============================================================
+       FLOATING STATUS BAR (ADAPTS LIGHT -> DARK AT >70% BURNED)
+       ============================================================ */
+    @keyframes recPulse {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.26; transform: scale(0.84); }
+    }
+
+    .rec-dot {
+      animation: recPulse 2.4s ease-in-out infinite;
+    }
+
+    .status-bar {
+      transition: color 0.75s var(--ease-cinema), background 0.75s var(--ease-cinema);
+    }
+
+    .status-bar .status-rec {
+      color: rgba(242, 236, 225, 0.86);
+      transition: color 0.75s var(--ease-cinema);
+    }
+
+    .status-bar .status-tag {
+      color: rgba(200, 169, 126, 0.88);
+      transition: color 0.75s var(--ease-cinema);
+    }
+
+    .status-bar .sound-btn {
+      color: #857E73;
+      border-color: rgba(242, 236, 225, 0.16);
+      background-color: rgba(14, 13, 12, 0.45);
+      transition: color 0.55s var(--ease-cinema), border-color 0.55s var(--ease-cinema), background-color 0.55s var(--ease-cinema), transform 0.15s ease;
+    }
+
+    .status-bar .sound-btn .sound-state {
+      color: rgba(242, 236, 225, 0.92);
+      transition: color 0.55s var(--ease-cinema);
+    }
+
+    .status-bar .sound-btn:hover {
+      border-color: rgba(200, 169, 126, 0.55);
+      color: #F2ECE1;
+    }
+
+    /* Harmonious dark charcoal ink state once >70% burned onto grey layer */
+    .status-bar.is-light-ground .status-rec {
+      color: rgba(27, 26, 24, 0.78);
+    }
+
+    .status-bar.is-light-ground .status-tag {
+      color: rgba(74, 68, 60, 0.82);
+    }
+
+    .status-bar.is-light-ground .sound-btn {
+      color: rgba(27, 26, 24, 0.62);
+      border-color: rgba(27, 26, 24, 0.22);
+      background-color: rgba(200, 198, 194, 0.48);
+    }
+
+    .status-bar.is-light-ground .sound-btn .sound-state {
+      color: #1B1A18;
+    }
+
+    .status-bar.is-light-ground .sound-btn:hover {
+      border-color: rgba(27, 26, 24, 0.52);
+      color: #1B1A18;
+    }
+
+    /* ============================================================
+       SUBTLE INTERACTION PROMPT & REPLAY BUTTON
+       ============================================================ */
+    @keyframes promptBreath {
+      0%, 100% { opacity: 0.48; }
+      50% { opacity: 0.82; }
+    }
+
+    #ignitePrompt {
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    #ignitePrompt .prompt-inner {
+      animation: promptBreath 2.6s ease-in-out infinite;
+    }
+
+    #ignitePrompt.is-hidden {
+      opacity: 0;
+      transform: translate(-50%, 6px);
+      pointer-events: none;
+    }
+
+    #replayBtn {
+      opacity: 0;
+      transform: translate(-50%, 10px);
+      pointer-events: none;
+      transition: opacity 0.95s var(--ease-cinema), transform 0.95s var(--ease-cinema), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    #replayBtn.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============================================================
+       MOBILE-FIRST 9:16 PORTRAIT STAGE (MAX 440PX ON DESKTOP)
+       ============================================================ -->
+  <div id="cinemaStage" class="cinema-stage">
+
+    <!-- ==========================================================
+         1. BOTTOM LAYER: MATTE EDITORIAL GREY + FAINT LITERARY WALL + CLEAR COPY
+         ========================================================== -->
+    <section
+      id="bottomLayer"
+      aria-label="然时 2027年度日历set 预告"
+      class="bottom-editorial-layer flex items-center justify-center px-7"
+    >
+      <!-- Ultra-subtle tactile paper grain -->
+      <div class="editorial-paper-grain" aria-hidden="true"></div>
+
+      <!-- Full-bleed faint blurred typographic wallpaper -->
+      <div id="literaryWall" class="literary-bg-wall" aria-hidden="true"></div>
+
+      <!-- Crisp Foreground Copy (Clean & Unobstructed) -->
+      <div class="reveal-copy text-center select-none pointer-events-none">
+        <p class="font-sc-serif font-medium text-[20px] sm:text-[21.5px] tracking-[0.22em] leading-[2.2] text-[#1B1A18]">
+          然时 2027年度日历set
+        </p>
+        <p class="font-sc-serif font-normal text-[15px] sm:text-[16px] tracking-[0.28em] leading-[2.05] text-[#1B1A18]/90 mt-1">
+          12月12日 敬请期待
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         2. TOP LAYER: FULL-RESOLUTION WEBGL GPU PAPER-BURN CANVAS
+         ========================================================== -->
+    <canvas
+      id="burnGlCanvas"
+      aria-label="点击屏幕任意位置点燃海报纸张，透出下层预告"
+    ></canvas>
+
+    <!-- ==========================================================
+         3. LIGHTWEIGHT 2D PARTICLE OVERLAY (ASH FLAKES, FLAME WISPS, SPARKS)
+         ========================================================== -->
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+    <!-- ==========================================================
+         4. FLOATING TOP STATUS BAR (SOUND BUTTON NEVER TRIGGERS BURN)
+         ========================================================== -->
+    <header
+      id="statusBar"
+      class="status-bar pointer-events-none absolute top-0 inset-x-0 z-30 px-5 py-3.5 flex items-center justify-between"
+    >
+      <div class="flex items-center gap-2 font-mono-meta text-[10px] tracking-[0.22em] select-none">
+        <span class="status-rec">REC</span>
+        <span class="rec-dot inline-block w-1.5 h-1.5 rounded-full bg-[#B94A48]"></span>
+        <span class="status-tag">2027.YJ</span>
+      </div>
+
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-label="切换纸张燃烧音效开关"
+        class="sound-btn pointer-events-auto font-mono-meta text-[10px] tracking-[0.2em] py-1.5 px-2.5 rounded-sm border backdrop-blur-[3px] active:scale-95"
+      >
+        SOUND: <span id="soundStateLabel" class="sound-state">OFF</span>
+      </button>
+    </header>
+
+    <!-- ==========================================================
+         5. MINIMAL PRE-IGNITION PROMPT (FADES OUT ON FIRST TAP)
+         ========================================================== -->
+    <div
+      id="ignitePrompt"
+      class="pointer-events-none absolute bottom-5 left-1/2 -translate-x-1/2 z-30 whitespace-nowrap"
+    >
+      <span class="prompt-inner font-mono-meta text-[8.5px] tracking-[0.3em] text-muted-ash uppercase">
+        TAP TO IGNITE
+      </span>
+    </div>
+
+    <!-- ==========================================================
+         6. SUBTLE REPLAY BUTTON (FADES IN AFTER >95% BURNED)
+         ========================================================== -->
+    <button
+      id="replayBtn"
+      type="button"
+      aria-label="重置海报并再次燃烧"
+      class="absolute bottom-8 left-1/2 z-30 px-4 py-2 rounded-sm border border-[#1B1A18]/25 bg-[#C8C6C2]/55 hover:bg-[#1B1A18]/10 hover:border-[#1B1A18]/50 backdrop-blur-[3px] active:scale-95 flex items-center gap-2 whitespace-nowrap"
+    >
+      <span class="font-mono-meta text-[9.5px] tracking-[0.24em] text-[#1B1A18]/80">REPLAY</span>
+      <span class="text-[#1B1A18]/35 text-[10px]">/</span>
+      <span class="font-sc-serif text-[11px] tracking-[0.2em] text-[#1B1A18]/90">再燃一次</span>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         ★★★ 纸张燃烧核心参数配置区（直接修改数值即可实时调节效果） ★★★
+         ============================================================ */
+      const BURN_CONFIG = {
+        BURN_SPREAD_SPEED: 0.34,        // 整体蔓延速度（0.34 时点 1 下约 3.5~4.5 秒烧完，点 2~3 下约 2~2.5 秒烧完）
+        BURN_EDGE_NOISE: 0.16,          // 烧穿边缘的波浪不规则幅度（越大纸边起伏越戏剧化，保持丝滑无颗粒感）
+        BURN_EDGE_SCALE: 4.2,           // 边缘波浪的平滑空间频率（数值越小波浪越宽缓，越大褶皱越细密）
+        BURN_CHAR_RATE: 1.15,           // 焦痕/热晕领先火焰前沿的推进倍率（建议 0.8 ~ 1.6）
+        BURN_CHAR_DARKNESS: 1.18,       // 烧焦碳黑边缘的深沉黑度（0.0 ~ 1.5，越高碳黑越浓厚有丝绒质感）
+        BURN_CHAR_WIDTH: 0.052,         // 碳黑 + 焦棕过渡带的宽度（建议 0.03 ~ 0.085）
+        BURN_EMBER_WIDTH: 0.018,        // 燃烧最前沿（黑 → 深红 → 熔橙 → 亮黄）火线的宽度
+        BURN_EMBER_INTENSITY: 1.35,     // 火焰边缘余烬的发光亮度（建议 0.6 ~ 1.8）
+        BURN_FRONTIER_SPAWN_RATE: 0.55, // 沿已有燃烧边缘自然生长出新火舌的频率（模拟真实蔓延，绝不随机乱爆）
+        BURN_PARTICLE_DENSITY: 1.0      // 边缘浮动的焦黑纸灰屑、微弱火苗与火星粒子密度（0.0=关闭，1.0=适中）
+      };
+
+      const MAX_SPOTS = 28;
+
+      /* ============================================================
+         1. BOTTOM LAYER: POPULATE FAINT BLURRED LITERARY WALLPAPER
+         ============================================================ */
+      const LITERARY_PHRASES = [
+        { lang: 'jp', text: '偶然と想像' },
+        { lang: 'en', text: 'Wheel of Fortune and Fantasy' },
+        { lang: 'jp', text: '魔法（よりもっと不確か）' },
+        { lang: 'en', text: 'Magic (or something less assuring)' },
+        { lang: 'jp', text: '偶然は、時に誰かを救う。' },
+        { lang: 'en', text: 'Coincidence sometimes saves someone.' },
+        { lang: 'jp', text: '春の訪れ、始まりの予感。' },
+        { lang: 'en', text: 'Premonition of Spring' },
+        { lang: 'jp', text: 'ハッピーアワー' },
+        { lang: 'en', text: 'Happy Hour' },
+        { lang: 'jp', text: '魂の行方、あるいは美しい幻。' },
+        { lang: 'en', text: 'Where my soul belongs, my beautiful ghost.' },
+        { lang: 'jp', text: '偽りのない響き' },
+        { lang: 'en', text: 'An honest echo' },
+        { lang: 'jp', text: '真夏の夜空、都市の瞬きに君を探して。' },
+        { lang: 'en', text: 'Searching for you beneath the midsummer city lights.' },
+        { lang: 'jp', text: '記憶のすれ違い' },
+        { lang: 'en', text: 'Misalignment of memories' },
+        { lang: 'jp', text: '偶然は、君を連れてきた。' },
+        { lang: 'en', text: 'Coincidence brought you here.' },
+        { lang: 'jp', text: '選択の向こう側' },
+        { lang: 'en', text: 'Beyond the choice' },
+        { lang: 'jp', text: '深まる秋、君という欠かせない絆。' },
+        { lang: 'en', text: 'The deepening autumn, bound by your presence.' },
+        { lang: 'jp', text: '想像の力、あるいは愛。' },
+        { lang: 'en', text: 'The power of fantasy, or perhaps love.' },
+        { lang: 'jp', text: '万有引力とは、ひき合う孤独の力である。' },
+        { lang: 'jp', text: '春はあけぼの。やうやう白くなりゆく山ぎは' },
+        { lang: 'jp', text: '国境の長いトンネルを抜けると雪国であった' },
+        { lang: 'jp', text: '日常の中に潜む、君という奇跡。' },
+        { lang: 'en', text: 'You still shine' },
+        { lang: 'en', text: 'no labels, just me' }
+      ];
+
+      function populateLiteraryWall() {
+        const wall = document.getElementById('literaryWall');
+        if (!wall) return;
+        const htmlParts = [];
+        for (let rep = 0; rep < 5; rep++) {
+          for (let i = 0; i < LITERARY_PHRASES.length; i++) {
+            const item = LITERARY_PHRASES[i];
+            const cls = item.lang === 'en' ? 'lit-en' : 'lit-jp';
+            htmlParts.push(`<span class="${cls}">${item.text}</span><span class="lit-sep">/</span>`);
+          }
+        }
+        wall.innerHTML = htmlParts.join(' ');
+      }
+
+      /* ============================================================
+         2. WEB AUDIO API: PROCEDURAL SOFT PAPER CRACKLE & FLAME WHOOSH
+         ============================================================ */
+      let soundEnabled = false;
+      let audioCtx = null;
+      let flameGain = null;
+      let crackleAccum = 0;
+
+      const statusBarEl = document.getElementById('statusBar');
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundStateLabel = document.getElementById('soundStateLabel');
+      const ignitePromptEl = document.getElementById('ignitePrompt');
+      const replayBtn = document.getElementById('replayBtn');
+
+      function initFireAudio() {
+        try {
+          if (!audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            audioCtx = new AudioCtx();
+
+            // Soft brown-noise flame whoosh bed
+            const len = audioCtx.sampleRate * 3;
+            const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            const data = buf.getChannelData(0);
+            let last = 0;
+            for (let i = 0; i < len; i++) {
+              const w = Math.random() * 2 - 1;
+              last = (last + 0.038 * w) / 1.038;
+              data[i] = last * 2.5;
+            }
+
+            const src = audioCtx.createBufferSource();
+            src.buffer = buf;
+            src.loop = true;
+
+            const bp = audioCtx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.value = 320;
+            bp.Q.value = 0.65;
+
+            flameGain = audioCtx.createGain();
+            flameGain.gain.value = 0.0001;
+
+            src.connect(bp);
+            bp.connect(flameGain);
+            flameGain.connect(audioCtx.destination);
+            src.start();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {
+          // Audio unavailable
+        }
+      }
+
+      function playPaperCrackle(intensity) {
+        if (!soundEnabled || !audioCtx || audioCtx.state !== 'running') return;
+        try {
+          const now = audioCtx.currentTime;
+          const dur = 0.014 + Math.random() * 0.022;
+          const len = Math.floor(audioCtx.sampleRate * dur);
+          const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+          }
+
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+
+          const filt = audioCtx.createBiquadFilter();
+          filt.type = 'bandpass';
+          filt.frequency.setValueAtTime(1750 + Math.random() * 3200, now);
+          filt.Q.setValueAtTime(1.8 + Math.random() * 2.0, now);
+
+          const g = audioCtx.createGain();
+          const peak = Math.min(0.14, (0.028 + Math.random() * 0.075) * intensity);
+          g.gain.setValueAtTime(peak, now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+          src.connect(filt);
+          filt.connect(g);
+          g.connect(audioCtx.destination);
+          src.start(now);
+        } catch (err) {
+          // Ignore transient audio glitch
+        }
+      }
+
+      function updateFireAudio(frontierEnergy, dt) {
+        if (!audioCtx || !flameGain) return;
+        const now = audioCtx.currentTime;
+        if (!soundEnabled || frontierEnergy <= 0.005) {
+          flameGain.gain.setTargetAtTime(0.0001, now, 0.16);
+          return;
+        }
+        const level = Math.min(1.0, frontierEnergy);
+        flameGain.gain.setTargetAtTime(0.015 + level * 0.11, now, 0.09);
+
+        crackleAccum += dt * (5 + level * 20);
+        if (crackleAccum >= 1) {
+          const n = Math.min(3, Math.floor(crackleAccum));
+          crackleAccum -= n;
+          for (let i = 0; i < n; i++) {
+            if (Math.random() < 0.65) {
+              playPaperCrackle(0.45 + level * 0.75);
+            }
+          }
+        }
+      }
+
+      // Stop propagation so interacting with Sound button NEVER ignites the paper
+      if (soundToggleBtn) {
+        ['pointerdown', 'mousedown', 'touchstart'].forEach((evt) => {
+          soundToggleBtn.addEventListener(evt, (e) => e.stopPropagation(), { passive: false });
+        });
+        soundToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          soundEnabled = !soundEnabled;
+          soundStateLabel.textContent = soundEnabled ? 'ON' : 'OFF';
+          if (soundEnabled) {
+            initFireAudio();
+            playPaperCrackle(0.75);
+          } else if (audioCtx && flameGain) {
+            flameGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.08);
+          }
+        });
+      }
+
+      /* ============================================================
+         3. MATCHING 2D SIMPLEX NOISE + DOMAIN-WARPED FBM (CPU MIRROR)
+            Used strictly to locate true active burning frontier points
+            for frontier tongue spawning, particle emission, & progress %
+         ============================================================ */
+      function mod289(x) { return x - Math.floor(x * (1.0 / 289.0)) * 289.0; }
+      function permute3(x) { return mod289(((x * 34.0) + 1.0) * x); }
+
+      function snoise2D(vx, vy) {
+        const C0 = 0.211324865405187;  // (3 - sqrt(3))/6
+        const C1 = 0.366025403784439;  // 0.5*(sqrt(3)-1)
+        const C2 = -0.577350269189626; // -1 + 2*C0
+        const C3 = 0.024390243902439;  // 1/41
+
+        // First corner
+        const s = (vx + vy) * C1;
+        let ix = Math.floor(vx + s);
+        let iy = Math.floor(vy + s);
+        const t = (ix + iy) * C0;
+        const x0 = vx - ix + t;
+        const y0 = vy - iy + t;
+
+        // Other corners
+        const i1x = x0 > y0 ? 1.0 : 0.0;
+        const i1y = x0 > y0 ? 0.0 : 1.0;
+
+        const x1 = x0 + C0 - i1x;
+        const y1 = y0 + C0 - i1y;
+        const x2 = x0 + C2;
+        const y2 = y0 + C2;
+
+        ix = mod289(ix);
+        iy = mod289(iy);
+
+        const py0 = permute3(iy);
+        const py1 = permute3(iy + i1y);
+        const py2 = permute3(iy + 1.0);
+
+        const p0 = permute3(py0 + ix);
+        const p1 = permute3(py1 + ix + i1x);
+        const p2 = permute3(py2 + ix + 1.0);
+
+        let m0 = Math.max(0.5 - (x0 * x0 + y0 * y0), 0.0);
+        let m1 = Math.max(0.5 - (x1 * x1 + y1 * y1), 0.0);
+        let m2 = Math.max(0.5 - (x2 * x2 + y2 * y2), 0.0);
+
+        m0 = m0 * m0; m0 = m0 * m0;
+        m1 = m1 * m1; m1 = m1 * m1;
+        m2 = m2 * m2; m2 = m2 * m2;
+
+        const g0 = 2.0 * (p0 * C3 - Math.floor(p0 * C3)) - 1.0;
+        const g1 = 2.0 * (p1 * C3 - Math.floor(p1 * C3)) - 1.0;
+        const g2 = 2.0 * (p2 * C3 - Math.floor(p2 * C3)) - 1.0;
+
+        const h0 = Math.abs(g0) - 0.5;
+        const h1 = Math.abs(g1) - 0.5;
+        const h2 = Math.abs(g2) - 0.5;
+
+        const ox0 = Math.floor(g0 + 0.5);
+        const ox1 = Math.floor(g1 + 0.5);
+        const ox2 = Math.floor(g2 + 0.5);
+
+        const a00 = g0 - ox0;
+        const a01 = g1 - ox1;
+        const a02 = g2 - ox2;
+
+        m0 *= 1.79284291400159 - 0.85373472095314 * (a00 * a00 + h0 * h0);
+        m1 *= 1.79284291400159 - 0.85373472095314 * (a01 * a01 + h1 * h1);
+        m2 *= 1.79284291400159 - 0.85373472095314 * (a02 * a02 + h2 * h2);
+
+        const gDot0 = a00 * x0 + h0 * y0;
+        const gDot1 = a01 * x1 + h1 * y1;
+        const gDot2 = a02 * x2 + h2 * y2;
+
+        return 130.0 * (m0 * gDot0 + m1 * gDot1 + m2 * gDot2);
+      }
+
+      function fbm4Cpu(px, py) {
+        let v = 0.0;
+        let a = 0.5;
+        let x = px;
+        let y = py;
+        for (let i = 0; i < 4; i++) {
+          v += a * snoise2D(x, y);
+          // Rotate slightly per octave to eliminate directional axis artifacts
+          const nx = 0.8 * x - 0.6 * y;
+          const ny = 0.6 * x + 0.8 * y;
+          x = nx * 2.02 + 13.7;
+          y = ny * 2.02 + 7.3;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      function warpedNoiseCpu(uvx, uvy, aspect, seedX, seedY, scale) {
+        const px = uvx * aspect * scale + seedX;
+        const py = uvy * scale + seedY;
+        const qx = fbm4Cpu(px, py);
+        const qy = fbm4Cpu(px + 5.2, py + 1.3);
+        const n = fbm4Cpu(px + 0.65 * qx, py + 0.65 * qy);
+        return n; // centered ~[-0.75, 0.75]
+      }
+
+      function smoothstep(e0, e1, x) {
+        const t = Math.max(0.0, Math.min(1.0, (x - e0) / (e1 - e0)));
+        return t * t * (3.0 - 2.0 * t);
+      }
+
+      function smax(a, b, k) {
+        const h = Math.max(k - Math.abs(a - b), 0.0) / k;
+        return Math.max(a, b) + h * h * k * 0.25;
+      }
+
+      /* ============================================================
+         4. HERO POSTER OFFSCREEN 2X DPR RENDERER (u_posterTex)
+         ============================================================ */
+      const stageEl = document.getElementById('cinemaStage');
+      const glCanvas = document.getElementById('burnGlCanvas');
+      const particleCanvas = document.getElementById('particleCanvas');
+      const pCtx = particleCanvas.getContext('2d');
+
+      const posterCanvas = document.createElement('canvas');
+      const posterCtx = posterCanvas.getContext('2d');
+
+      let stageW = 430;
+      let stageH = 780;
+      let dpr = 2;
+
+      function measureTrackedWidth(ctx, text, tracking) {
+        const chars = Array.from(text);
+        let w = 0;
+        for (let i = 0; i < chars.length; i++) {
+          w += ctx.measureText(chars[i]).width;
+        }
+        return w + tracking * Math.max(0, chars.length - 1);
+      }
+
+      function drawTrackedText(ctx, text, x, y, tracking, align) {
+        const chars = Array.from(text);
+        if (chars.length === 0) return;
+
+        let totalW = 0;
+        const widths = new Array(chars.length);
+        for (let i = 0; i < chars.length; i++) {
+          widths[i] = ctx.measureText(chars[i]).width;
+          totalW += widths[i];
+        }
+        totalW += tracking * Math.max(0, chars.length - 1);
+
+        let curX = x;
+        if (align === 'center') curX = x - totalW * 0.5;
+        else if (align === 'right') curX = x - totalW;
+
+        ctx.textAlign = 'left';
+        for (let i = 0; i < chars.length; i++) {
+          ctx.fillText(chars[i], curX, y);
+          curX += widths[i] + tracking;
+        }
+      }
+
+      function drawVerticalColumn(ctx, text, centerX, startY, fontSize, stepY, fillStyle) {
+        const chars = Array.from(text);
+        ctx.save();
+        ctx.fillStyle = fillStyle;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i < chars.length; i++) {
+          const ch = chars[i];
+          const cy = startY + i * stepY;
+          if (ch === '、' || ch === '。') {
+            // Proper vertical Japanese punctuation placement (upper-right in em-box)
+            ctx.fillText(ch, centerX + fontSize * 0.52, cy - fontSize * 0.48);
+          } else {
+            ctx.fillText(ch, centerX, cy);
+          }
+        }
+        ctx.restore();
+      }
+
+      function renderHeroPosterTexture() {
+        posterCanvas.width = Math.floor(stageW * dpr);
+        posterCanvas.height = Math.floor(stageH * dpr);
+
+        const ctx = posterCtx;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // 1. Warm film charcoal base (#0E0D0C)
+        ctx.fillStyle = '#0E0D0C';
+        ctx.fillRect(0, 0, stageW, stageH);
+
+        // 2. Ultra-subtle paper fiber micro-texture on the poster sheet
+        const fiberTile = document.createElement('canvas');
+        fiberTile.width = 160;
+        fiberTile.height = 160;
+        const fCtx = fiberTile.getContext('2d');
+        const fImg = fCtx.createImageData(160, 160);
+        const fd = fImg.data;
+        for (let i = 0; i < fd.length; i += 4) {
+          const v = 110 + Math.floor(Math.random() * 55);
+          fd[i] = v;
+          fd[i + 1] = v - 4;
+          fd[i + 2] = v - 10;
+          fd[i + 3] = 10;
+        }
+        fCtx.putImageData(fImg, 0, 0);
+        // Subtle organic matte fibers
+        fCtx.strokeStyle = 'rgba(242, 236, 225, 0.018)';
+        fCtx.lineWidth = 0.6;
+        for (let k = 0; k < 28; k++) {
+          const fx = Math.random() * 160;
+          const fy = Math.random() * 160;
+          const ang = Math.random() * Math.PI * 2;
+          const fl = 6 + Math.random() * 14;
+          fCtx.beginPath();
+          fCtx.moveTo(fx, fy);
+          fCtx.lineTo(fx + Math.cos(ang) * fl, fy + Math.sin(ang) * fl);
+          fCtx.stroke();
+        }
+        const fPat = ctx.createPattern(fiberTile, 'repeat');
+        if (fPat) {
+          ctx.fillStyle = fPat;
+          ctx.fillRect(0, 0, stageW, stageH);
+        }
+
+        // 3. Soft ambient cinema glows baked softly into poster base
+        const gUpper = ctx.createRadialGradient(stageW * 0.72, stageH * 0.26, 0, stageW * 0.72, stageH * 0.26, Math.max(stageW, stageH) * 0.44);
+        gUpper.addColorStop(0, 'rgba(200, 169, 126, 0.14)');
+        gUpper.addColorStop(0.55, 'rgba(200, 169, 126, 0.035)');
+        gUpper.addColorStop(1, 'rgba(14, 13, 12, 0)');
+        ctx.fillStyle = gUpper;
+        ctx.fillRect(0, 0, stageW, stageH);
+
+        const gLower = ctx.createRadialGradient(stageW * 0.22, stageH * 0.74, 0, stageW * 0.22, stageH * 0.74, Math.max(stageW, stageH) * 0.48);
+        gLower.addColorStop(0, 'rgba(64, 48, 34, 0.22)');
+        gLower.addColorStop(0.6, 'rgba(46, 35, 26, 0.06)');
+        gLower.addColorStop(1, 'rgba(14, 13, 12, 0)');
+        ctx.fillStyle = gLower;
+        ctx.fillRect(0, 0, stageW, stageH);
+
+        // Darkroom Vignette
+        const vig = ctx.createRadialGradient(
+          stageW * 0.5, stageH * 0.5, stageW * 0.34,
+          stageW * 0.5, stageH * 0.5, Math.max(stageW, stageH) * 0.74
+        );
+        vig.addColorStop(0, 'rgba(7, 6, 6, 0)');
+        vig.addColorStop(1, 'rgba(7, 6, 6, 0.72)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, stageW, stageH);
+
+        // Top subtle gradient fade behind floating status bar
+        const topFade = ctx.createLinearGradient(0, 0, 0, 56);
+        topFade.addColorStop(0, 'rgba(14, 13, 12, 0.88)');
+        topFade.addColorStop(0.65, 'rgba(14, 13, 12, 0.42)');
+        topFade.addColorStop(1, 'rgba(14, 13, 12, 0)');
+        ctx.fillStyle = topFade;
+        ctx.fillRect(0, 0, stageW, 56);
+
+        const padX = 24;
+
+        // 4. Top Poster Metadata Row (below fixed status bar, with bottom hairline)
+        const metaTopY = 72;
+        ctx.textBaseline = 'top';
+
+        // Left: STARRING / YEONJUN / ヨンジュン
+        ctx.font = '400 9px "IBM Plex Mono", monospace';
+        ctx.fillStyle = 'rgba(200, 169, 126, 0.88)';
+        drawTrackedText(ctx, 'STARRING', padX, metaTopY, 2.34, 'left');
+
+        const starValY = metaTopY + 15;
+        ctx.font = '400 11px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#F2ECE1';
+        drawTrackedText(ctx, 'YEONJUN', padX, starValY, 2.42, 'left');
+
+        const yjW = measureTrackedWidth(ctx, 'YEONJUN', 2.42);
+        ctx.fillStyle = 'rgba(200, 169, 126, 0.48)';
+        ctx.textAlign = 'left';
+        ctx.fillText('/', padX + yjW + 7, starValY);
+
+        ctx.font = '400 11px "Shippori Mincho", serif';
+        ctx.fillStyle = '#F2ECE1';
+        drawTrackedText(ctx, 'ヨンジュン', padX + yjW + 19, starValY - 0.5, 2.0, 'left');
+
+        // Right: EDITION / NO. 0913
+        ctx.font = '400 9px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#857E73';
+        drawTrackedText(ctx, 'EDITION', stageW - padX, metaTopY, 2.16, 'right');
+
+        ctx.font = '400 11px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#C8A97E';
+        drawTrackedText(ctx, 'NO. 0913', stageW - padX, starValY, 2.86, 'right');
+
+        // Metadata bottom hairline
+        const metaLineY = metaTopY + 41;
+        ctx.strokeStyle = 'rgba(242, 236, 225, 0.13)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, metaLineY + 0.5);
+        ctx.lineTo(stageW - padX, metaLineY + 0.5);
+        ctx.stroke();
+
+        // 5. Centerpiece Vertical Composition inside delicate hairline rectangle
+        const bottomStampTop = stageH - 114;
+        const centerZoneTop = metaLineY + 12;
+        const centerZoneH = Math.max(350, bottomStampTop - centerZoneTop);
+        const centerZoneMidY = centerZoneTop + centerZoneH * 0.46;
+
+        const compactScale = stageH < 700 ? 0.88 : 1.0;
+        const boxW = Math.round(210 * compactScale);
+        const boxH = Math.min(290, Math.round(centerZoneH * 0.62));
+        const boxX = (stageW - boxW) * 0.5;
+        const boxY = centerZoneMidY - boxH * 0.55;
+
+        ctx.strokeStyle = 'rgba(200, 169, 126, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(Math.round(boxX) + 0.5, Math.round(boxY) + 0.5, boxW, boxH);
+
+        const mainFontSize = Math.round(46 * compactScale);
+        const mainStepY = Math.round(60 * compactScale);
+        const titleTopY = boxY + Math.max(18, (boxH - mainStepY * 4) * 0.25);
+
+        // Left vertical whisper: 二〇二七年・特别予告
+        ctx.font = `400 ${11 * compactScale}px "Shippori Mincho", serif`;
+        drawVerticalColumn(
+          ctx,
+          '二〇二七年・特别予告',
+          stageW * 0.5 - 52 * compactScale,
+          titleTopY + 10,
+          11 * compactScale,
+          16.5 * compactScale,
+          '#857E73'
+        );
+
+        // Center hero vertical text: 偶然と想像 with warm cream-to-aged-gold vertical gradient
+        const titleTotalH = mainStepY * 4 + mainFontSize;
+        const titleGrad = ctx.createLinearGradient(0, titleTopY - 24, 0, titleTopY + titleTotalH);
+        titleGrad.addColorStop(0.0, '#F2ECE1');
+        titleGrad.addColorStop(0.36, '#FFFBF2');
+        titleGrad.addColorStop(0.62, '#C8A97E');
+        titleGrad.addColorStop(1.0, '#F2ECE1');
+
+        ctx.save();
+        ctx.shadowColor = 'rgba(200, 169, 126, 0.18)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 4;
+        ctx.font = `400 ${mainFontSize}px "Shippori Mincho", serif`;
+        drawVerticalColumn(
+          ctx,
+          '偶然と想像',
+          stageW * 0.5,
+          titleTopY,
+          mainFontSize,
+          mainStepY,
+          titleGrad
+        );
+        ctx.restore();
+
+        // Right vertical sub-note: めぐる季節と、君との記憶
+        ctx.font = `400 ${10.5 * compactScale}px "Shippori Mincho", serif`;
+        drawVerticalColumn(
+          ctx,
+          'めぐる季節と、君との記憶',
+          stageW * 0.5 + 52 * compactScale,
+          titleTopY + 40 * compactScale,
+          10.5 * compactScale,
+          15.5 * compactScale,
+          'rgba(200, 169, 126, 0.78)'
+        );
+
+        // 6. English Title & Slogan Block below vertical title
+        const titleBottomY = titleTopY + mainStepY * 4 + mainFontSize * 0.52;
+        const enTitleY = titleBottomY + Math.round(30 * compactScale);
+
+        ctx.textBaseline = 'middle';
+        ctx.font = `italic 300 ${Math.round(21 * compactScale)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillStyle = '#F2ECE1';
+        drawTrackedText(ctx, 'Wheel of Fortune and Fantasy', stageW * 0.5, enTitleY, 2.2 * compactScale, 'center');
+
+        // Centered thin gold divider (32px x 1px)
+        const divY = enTitleY + Math.round(23 * compactScale);
+        ctx.fillStyle = 'rgba(200, 169, 126, 0.45)';
+        ctx.fillRect(stageW * 0.5 - 16, Math.round(divY), 32, 1);
+
+        // Japanese Slogan
+        const jpSloganY = divY + Math.round(22 * compactScale);
+        ctx.font = `400 ${Math.round(13 * compactScale)}px "Shippori Mincho", serif`;
+        ctx.fillStyle = 'rgba(242, 236, 225, 0.92)';
+        drawTrackedText(ctx, '日常の中に潜む、君という奇跡。', stageW * 0.5, jpSloganY, 2.8 * compactScale, 'center');
+
+        // English Slogan
+        const enSloganY = jpSloganY + Math.round(22 * compactScale);
+        ctx.font = `italic 400 ${Math.round(13 * compactScale)}px "Cormorant Garamond", Georgia, serif`;
+        ctx.fillStyle = '#857E73';
+        drawTrackedText(ctx, 'The miracle called \u2018Yeonjun\u2019 hidden in everyday life.', stageW * 0.5, enSloganY, 0.72, 'center');
+
+        // 7. Bottom Release Stamp Row (with bottom hairline)
+        const releaseBaseY = stageH - 106;
+        ctx.textBaseline = 'top';
+
+        // Left: COMING SOON — PRE-ORDER / 2026.12.12 / 20:00
+        ctx.font = '400 9px "IBM Plex Mono", monospace';
+        ctx.fillStyle = 'rgba(200, 169, 126, 0.85)';
+        drawTrackedText(ctx, 'COMING SOON \u2014 PRE-ORDER', padX, releaseBaseY, 2.4, 'left');
+
+        ctx.font = '300 20px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#F2ECE1';
+        drawTrackedText(ctx, '2026.12.12', padX, releaseBaseY + 14, 4.6, 'left');
+
+        ctx.font = '400 10px "IBM Plex Mono", monospace';
+        ctx.fillStyle = 'rgba(200, 169, 126, 0.92)';
+        drawTrackedText(ctx, '20:00', padX, releaseBaseY + 41, 2.4, 'left');
+
+        // Right: SEASON’S GREETINGS / TEASER VER. 01
+        ctx.font = '400 9px "IBM Plex Mono", monospace';
+        ctx.fillStyle = '#857E73';
+        drawTrackedText(ctx, 'SEASON\u2019S GREETINGS', stageW - padX, releaseBaseY + 25, 1.98, 'right');
+
+        ctx.fillStyle = 'rgba(242, 236, 225, 0.75)';
+        drawTrackedText(ctx, 'TEASER VER. 01', stageW - padX, releaseBaseY + 41, 1.98, 'right');
+
+        // Bottom hairline
+        const bottomLineY = releaseBaseY + 62;
+        ctx.strokeStyle = 'rgba(242, 236, 225, 0.13)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, bottomLineY + 0.5);
+        ctx.lineTo(stageW - padX, bottomLineY + 0.5);
+        ctx.stroke();
+      }
+
+      /* ============================================================
+         5. WEBGL GPU FRAGMENT SHADER PAPER-BURN ENGINE
+         ============================================================ */
+      const VERTEX_SHADER_SRC = `
+        attribute vec2 a_pos;
+        varying vec2 v_uv;
+        void main() {
+          // Map clip space (-1..1) to top-left UV (0..1) matching 2D Canvas & pointer coords
+          v_uv = vec2(a_pos.x * 0.5 + 0.5, 0.5 - a_pos.y * 0.5);
+          gl_Position = vec4(a_pos, 0.0, 1.0);
+        }
+      `;
+
+      const FRAGMENT_SHADER_SRC = `
+        #ifdef GL_FRAGMENT_PRECISION_HIGH
+          precision highp float;
+        #else
+          precision mediump float;
+        #endif
+
+        varying vec2 v_uv;
+
+        uniform sampler2D u_posterTex;
+        uniform float u_time;
+        uniform float u_burnClock;
+        uniform float u_aspect;
+        uniform vec2  u_noiseSeed;
+        uniform vec2  u_pointer;
+        uniform int   u_spotCount;
+        uniform vec4  u_spots[28]; // x, y (UV 0..1), startBurnClock, speedMult
+
+        // Configurable BURN_CONFIG uniforms
+        uniform float u_spreadSpeed;
+        uniform float u_edgeNoise;
+        uniform float u_edgeScale;
+        uniform float u_charRate;
+        uniform float u_charDarkness;
+        uniform float u_charWidth;
+        uniform float u_emberWidth;
+        uniform float u_emberIntensity;
+
+        // --------------------------------------------------------
+        // Smooth 2D Simplex Noise (Ashima / Gustavson, WebGL1 safe)
+        // --------------------------------------------------------
+        vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+        vec3 permute(vec3 x) { return mod289(((x * 34.0) + 1.0) * x); }
+
+        float snoise(vec2 v) {
+          const vec4 C = vec4(
+            0.211324865405187,
+            0.366025403784439,
+           -0.577350269189626,
+            0.024390243902439
+          );
+          vec2 i  = floor(v + dot(v, C.yy));
+          vec2 x0 = v - i + dot(i, C.xx);
+          vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+          vec4 x12 = x0.xyxy + C.xxzz;
+          x12.xy -= i1;
+          i = mod289(i);
+          vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0)) + i.x + vec3(0.0, i1.x, 1.0));
+          vec3 m = max(0.5 - vec3(dot(x0, x0), dot(x12.xy, x12.xy), dot(x12.zw, x12.zw)), 0.0);
+          m = m * m;
+          m = m * m;
+          vec3 x = 2.0 * fract(p * C.www) - 1.0;
+          vec3 h = abs(x) - 0.5;
+          vec3 ox = floor(x + 0.5);
+          vec3 a0 = x - ox;
+          m *= 1.79284291400159 - 0.85373472095314 * (a0 * a0 + h * h);
+          vec3 g;
+          g.x = a0.x * x0.x + h.x * x0.y;
+          g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+          return 130.0 * dot(m, g);
+        }
+
+        // 4-Octave Rotated fBm (silky organic paper contours, zero sandiness)
+        float fbm4(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+          for (int i = 0; i < 4; i++) {
+            v += a * snoise(p);
+            p = rot * p * 2.02 + vec2(13.7, 7.3);
+            a *= 0.5;
+          }
+          return v;
+        }
+
+        // Polynomial smooth-max so multiple burn fronts merge like liquid fire
+        float smax(float a, float b, float k) {
+          float h = max(k - abs(a - b), 0.0) / k;
+          return max(a, b) + h * h * k * 0.25;
+        }
+
+        // Compute domain-warped organic burn field (d < 0: intact paper, d > 0: burned transparent)
+        float evalBurnField(vec2 uv, float warpNoise) {
+          float field = -10.0;
+          for (int i = 0; i < 28; i++) {
+            if (i >= u_spotCount) break;
+            vec4 sp = u_spots[i];
+            float age = max(0.0, u_burnClock - sp.z);
+
+            // Smooth initial ignition expansion + fluid outward spread
+            float r = 0.014 * (1.0 - exp(-age * 16.0)) + age * u_spreadSpeed * sp.w;
+
+            // Aspect-corrected vector with ~15% upward thermal draft bias
+            vec2 delta = vec2((uv.x - sp.x) * u_aspect, uv.y - sp.y);
+            delta.y *= (delta.y < 0.0) ? 0.86 : 1.04;
+            float dist = length(delta);
+
+            // Ramp edge noise smoothly from 0 -> 1 right after ignition so click spot ignites immediately
+            float noiseRamp = smoothstep(0.0, 0.085, r);
+            float spotVal = r + warpNoise * u_edgeNoise * noiseRamp - dist;
+
+            field = (i == 0) ? spotVal : smax(field, spotVal, 0.068);
+          }
+          return field;
+        }
+
+        void main() {
+          // 1. Sample crisp Retina Hero Poster texture
+          vec3 posterCol = texture2D(u_posterTex, v_uv).rgb;
+
+          // 2. Subtle animated "Door Wide Open" vertical warm light slit + slow film sheen on intact paper
+          float breath = 0.5 + 0.5 * sin(u_time * 0.55);
+          float slitX = 0.5 + u_pointer.x * 0.055 + sin(u_time * 0.28) * 0.022;
+          float slitHalf = 0.16 + breath * 0.04;
+          float slitDist = abs(v_uv.x - slitX) / slitHalf;
+          float slitMask = pow(max(0.0, 1.0 - slitDist), 2.2);
+          vec3 slitGlow = mix(vec3(0.784, 0.663, 0.494), vec3(0.949, 0.925, 0.882), smoothstep(0.45, 1.0, slitMask));
+          posterCol += slitGlow * slitMask * (0.048 + breath * 0.026);
+
+          // Gentle sweeping golden sheen across the centerpiece vertical title area
+          float sweepPhase = fract(u_time / 9.5);
+          float sweepY = (sweepPhase < 0.52) ? (sweepPhase / 0.52) * 1.15 - 0.1 : 1.25;
+          float sweepBand = exp(-pow((v_uv.y - sweepY) * 8.5, 2.0));
+          float centerColMask = exp(-pow((v_uv.x - 0.5) * 6.5, 2.0));
+          posterCol += vec3(0.92, 0.82, 0.66) * sweepBand * centerColMask * 0.085;
+
+          // Fast path before any click/ignition: crisp intact poster
+          if (u_spotCount == 0) {
+            gl_FragColor = vec4(posterCol, 1.0);
+            return;
+          }
+
+          // 3. Domain-Warped 4-Octave Simplex fBm for silky, organic paper-tear waves
+          vec2 np = vec2(v_uv.x * u_aspect, v_uv.y) * u_edgeScale + u_noiseSeed;
+          vec2 q = vec2(fbm4(np), fbm4(np + vec2(5.2, 1.3)));
+          float macroWarp = fbm4(np + 0.65 * q);
+          // Delicate secondary curl ripple along the paper lip (smooth, never grainy)
+          float fineCurl = snoise(np * 2.8 + vec2(3.1, -2.4)) * 0.14;
+          float warpNoise = macroWarp + fineCurl;
+
+          // Signed burn field: d < 0 intact paper, d = 0 active burning lip, d > 0 burned transparent
+          float d = evalBurnField(v_uv, warpNoise);
+
+          // 4. Crisp yet silky anti-aliased paper cutout alpha
+          float paperAlpha = 1.0 - smoothstep(-0.0035, 0.0055, d);
+
+          // 5. Realistic Scorched Brown -> Velvet Carbon Black Charring on intact paper (d <= 0)
+          float charSpan = max(0.01, u_charWidth * u_charRate);
+          float distInPaper = max(0.0, -d);
+          float charProgress = 1.0 - smoothstep(0.0, charSpan, distInPaper);
+
+          // Outer scorched warm sepia-brown pre-heat stain (#543018 -> #241108)
+          float scorchZone = smoothstep(0.0, 0.52, charProgress);
+          vec3 warmScorchCol = mix(vec3(0.329, 0.188, 0.094), vec3(0.141, 0.067, 0.031), scorchZone);
+          // Multiply-style warm darkening preserves subtle poster fiber beneath pre-heat zone
+          vec3 charredPaper = mix(posterCol, posterCol * 0.35 + warmScorchCol * 0.32, scorchZone * 0.85);
+
+          // Inner deep velvet carbonized black charred lip (#050302), governed by BURN_CHAR_DARKNESS
+          float carbonZone = smoothstep(0.36, 0.94, charProgress);
+          float darknessAmt = clamp(carbonZone * u_charDarkness, 0.0, 1.0);
+          charredPaper = mix(charredPaper, vec3(0.018, 0.012, 0.008), darknessAmt);
+
+          // Subtle matte ash texture variation inside the deepest black lip
+          float ashMottle = snoise(np * 5.2 + q) * 0.5 + 0.5;
+          charredPaper += vec3(0.028, 0.022, 0.018) * carbonZone * smoothstep(0.55, 0.95, ashMottle) * 0.45;
+
+          // 6. Incandescent Flowing Ember Frontier right at tear lip (Black -> Deep Red -> Fiery Orange -> Hot Yellow-White)
+          // Flowing upward flame flicker noise
+          float flickerNoise = snoise(vec2(v_uv.x * u_aspect * 11.0, v_uv.y * 11.0 + u_time * 3.1));
+          float flicker = 0.82 + 0.24 * flickerNoise;
+
+          // Asymmetric ember band: leads smoothly into charred paper, tails cleanly just past the lip
+          float ew = max(0.004, u_emberWidth);
+          float emberShape = 0.0;
+          if (d <= 0.0) {
+            // Leading side on charred paper
+            emberShape = 1.0 - smoothstep(0.0, ew * 1.45, -d);
+          } else {
+            // Trailing glowing edge just inside hole
+            emberShape = 1.0 - smoothstep(0.0, ew * 0.85, d);
+          }
+          // Peak heat intensity with subtle organic flame-lick variation
+          float heat = clamp(pow(emberShape, 1.25) * flicker, 0.0, 1.0);
+
+          // Multi-stop fire palette: Black -> Deep Red (#9E1407) -> Fiery Orange (#F5590F) -> Bright Hot Yellow-White (#FFF2A6)
+          vec3 cBlack  = vec3(0.02, 0.01, 0.008);
+          vec3 cRed    = vec3(0.620, 0.078, 0.027); // #9E1407
+          vec3 cOrange = vec3(0.961, 0.349, 0.059); // #F5590F
+          vec3 cYellow = vec3(1.000, 0.949, 0.651); // #FFF2A6
+
+          vec3 emberCol = mix(cBlack, cRed, smoothstep(0.02, 0.30, heat));
+          emberCol = mix(emberCol, cOrange, smoothstep(0.28, 0.64, heat));
+          emberCol = mix(emberCol, cYellow, smoothstep(0.62, 0.94, heat));
+
+          // 7. Soft Paper-Edge Drop Shadow in burned region (d > 0) so curled paper looks physically lifted over grey
+          // Slight offset down-right for natural studio overhead lighting
+          vec2 shadowUv = v_uv - vec2(0.006, 0.008);
+          float dShadow = d;
+          if (d > -0.005 && d < 0.068) {
+            float shFactor = 1.0 - smoothstep(0.0, 0.052, max(0.0, dShadow));
+            // Directional bias subtly deepens lower-right shadow edge
+            float liftBias = 0.85 + 0.15 * smoothstep(-0.3, 0.4, snoise(np * 1.6));
+            dShadow = shFactor * shFactor * 0.34 * liftBias;
+          } else {
+            dShadow = 0.0;
+          }
+          float shadowAlpha = dShadow * (1.0 - paperAlpha);
+          vec3 shadowCol = vec3(0.039, 0.031, 0.024); // rgba(10, 8, 6)
+
+          // 8. Premultiplied Alpha Compositing (Zero halo/fringe over #C8C6C2 grey)
+          // Layer A: Soft lifted shadow on the transparent burned side
+          vec3 outRgb = shadowCol * shadowAlpha;
+          float outA = shadowAlpha;
+
+          // Layer B: Intact & charred paper composited OVER shadow
+          // Blend subtle crimson heat into the inner charred paper right before the bright fire lip
+          vec3 paperWithHeat = charredPaper + emberCol * smoothstep(0.08, 0.85, heat) * 0.65 * u_emberIntensity;
+          outRgb = paperWithHeat * paperAlpha + outRgb * (1.0 - paperAlpha);
+          outA = paperAlpha + outA * (1.0 - paperAlpha);
+
+          // Layer C: Luminous fire rim & subtle outer orange bloom right along d ≈ 0
+          float fireAlpha = smoothstep(0.14, 0.78, heat) * clamp(u_emberIntensity * 0.88, 0.0, 1.0);
+          vec3 fireLit = emberCol * clamp(u_emberIntensity, 0.5, 1.65);
+          outRgb = fireLit * fireAlpha + outRgb * (1.0 - fireAlpha);
+          outA = fireAlpha + outA * (1.0 - fireAlpha);
+
+          // Soft radiant outer ember glow halo just outside the lip
+          float outerGlow = (1.0 - smoothstep(0.0, ew * 2.2, abs(d))) * (0.22 * u_emberIntensity) * flicker;
+          outRgb += mix(cRed, cOrange, 0.6) * outerGlow;
+
+          gl_FragColor = vec4(clamp(outRgb, 0.0, 1.0), clamp(outA, 0.0, 1.0));
+        }
+      `;
+
+      let gl = null;
+      let glProgram = null;
+      let posterTexture = null;
+      let uniforms = {};
+
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          const info = gl.getShaderInfoLog(shader);
+          gl.deleteShader(shader);
+          throw new Error('Shader compile error: ' + info);
+        }
+        return shader;
+      }
+
+      function initWebGL() {
+        try {
+          gl = glCanvas.getContext('webgl', {
+            alpha: true,
+            premultipliedAlpha: true,
+            antialias: true,
+            depth: false,
+            stencil: false,
+            preserveDrawingBuffer: false
+          }) || glCanvas.getContext('experimental-webgl', {
+            alpha: true,
+            premultipliedAlpha: true
+          });
+
+          if (!gl) return false;
+
+          const vs = compileShader(gl.VERTEX_SHADER, VERTEX_SHADER_SRC);
+          const fs = compileShader(gl.FRAGMENT_SHADER, FRAGMENT_SHADER_SRC);
+
+          glProgram = gl.createProgram();
+          gl.attachShader(glProgram, vs);
+          gl.attachShader(glProgram, fs);
+          gl.linkProgram(glProgram);
+
+          if (!gl.getProgramParameter(glProgram, gl.LINK_STATUS)) {
+            throw new Error('Program link error: ' + gl.getProgramInfoLog(glProgram));
+          }
+
+          gl.useProgram(glProgram);
+
+          // Full-screen quad
+          const quadVerts = new Float32Array([
+            -1, -1,  1, -1, -1,  1,
+            -1,  1,  1, -1,  1,  1
+          ]);
+          const vbo = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+          gl.bufferData(gl.ARRAY_BUFFER, quadVerts, gl.STATIC_DRAW);
+
+          const posLoc = gl.getAttribLocation(glProgram, 'a_pos');
+          gl.enableVertexAttribArray(posLoc);
+          gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+          // Cache uniform locations
+          uniforms = {
+            u_posterTex: gl.getUniformLocation(glProgram, 'u_posterTex'),
+            u_time: gl.getUniformLocation(glProgram, 'u_time'),
+            u_burnClock: gl.getUniformLocation(glProgram, 'u_burnClock'),
+            u_aspect: gl.getUniformLocation(glProgram, 'u_aspect'),
+            u_noiseSeed: gl.getUniformLocation(glProgram, 'u_noiseSeed'),
+            u_pointer: gl.getUniformLocation(glProgram, 'u_pointer'),
+            u_spotCount: gl.getUniformLocation(glProgram, 'u_spotCount'),
+            u_spots: gl.getUniformLocation(glProgram, 'u_spots'),
+            u_spreadSpeed: gl.getUniformLocation(glProgram, 'u_spreadSpeed'),
+            u_edgeNoise: gl.getUniformLocation(glProgram, 'u_edgeNoise'),
+            u_edgeScale: gl.getUniformLocation(glProgram, 'u_edgeScale'),
+            u_charRate: gl.getUniformLocation(glProgram, 'u_charRate'),
+            u_charDarkness: gl.getUniformLocation(glProgram, 'u_charDarkness'),
+            u_charWidth: gl.getUniformLocation(glProgram, 'u_charWidth'),
+            u_emberWidth: gl.getUniformLocation(glProgram, 'u_emberWidth'),
+            u_emberIntensity: gl.getUniformLocation(glProgram, 'u_emberIntensity')
+          };
+
+          // Create NPOT-safe poster texture
+          posterTexture = gl.createTexture();
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, posterTexture);
+          gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.uniform1i(uniforms.u_posterTex, 0);
+
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function uploadPosterTexture() {
+        if (!gl || !posterTexture) return;
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, posterTexture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, posterCanvas);
+      }
+
+      /* ============================================================
+         6. BURN STATE, FRONTIER TONGUE SPAWNING & PARTICLE SYSTEM
+         ============================================================ */
+      const spots = []; // Each item: { x, y, startClock, speedMult }
+      const spotUniformArray = new Float32Array(MAX_SPOTS * 4);
+
+      let noiseSeedX = 11.4;
+      let noiseSeedY = 27.8;
+      let burnClock = 0.0;
+      let burnedRatio = 0.0;
+      let hasIgnited = false;
+      let isFullyBurned = false;
+      let frontierSpawnTimer = 0.0;
+      let particleSpawnAccum = 0.0;
+
+      // Active perimeter points cache (updated smoothly each frame via lightweight coarse grid)
+      const frontierPoints = [];
+
+      // 2D Particle Pool: burnt ash flakes, delicate rising flame wisps, tiny glowing embers
+      const particles = [];
+
+      // Pointer parallax for upper light slit
+      let pointerX = 0;
+      let pointerY = 0;
+      let targetPointerX = 0;
+      let targetPointerY = 0;
+
+      // Evaluate CPU mirror of exact shader burn field at UV (u, v)
+      function evalBurnFieldCpu(u, v, aspect) {
+        if (spots.length === 0) return -10.0;
+        const n = warpedNoiseCpu(u, v, aspect, noiseSeedX, noiseSeedY, BURN_CONFIG.BURN_EDGE_SCALE);
+        let field = -10.0;
+        const speed = BURN_CONFIG.BURN_SPREAD_SPEED;
+        const edgeNoise = BURN_CONFIG.BURN_EDGE_NOISE;
+
+        for (let i = 0; i < spots.length; i++) {
+          const sp = spots[i];
+          const age = Math.max(0.0, burnClock - sp.startClock);
+          const r = 0.014 * (1.0 - Math.exp(-age * 16.0)) + age * speed * sp.speedMult;
+
+          const dx = (u - sp.x) * aspect;
+          let dy = v - sp.y;
+          dy *= (dy < 0.0) ? 0.86 : 1.04;
+          const dist = Math.hypot(dx, dy);
+
+          const noiseRamp = smoothstep(0.0, 0.085, r);
+          const val = r + n * edgeNoise * noiseRamp - dist;
+          field = (i === 0) ? val : smax(field, val, 0.068);
+        }
+        return field;
+      }
+
+      function syncSpotsUniform() {
+        for (let i = 0; i < MAX_SPOTS; i++) {
+          const base = i * 4;
+          if (i < spots.length) {
+            spotUniformArray[base] = spots[i].x;
+            spotUniformArray[base + 1] = spots[i].y;
+            spotUniformArray[base + 2] = spots[i].startClock;
+            spotUniformArray[base + 3] = spots[i].speedMult;
+          } else {
+            spotUniformArray[base] = 0;
+            spotUniformArray[base + 1] = 0;
+            spotUniformArray[base + 2] = 0;
+            spotUniformArray[base + 3] = 1;
+          }
+        }
+      }
+
+      function addBurnSpot(u, v, speedMult) {
+        if (spots.length >= MAX_SPOTS) return false;
+        spots.push({
+          x: Math.max(0.0, Math.min(1.0, u)),
+          y: Math.max(0.0, Math.min(1.0, v)),
+          startClock: burnClock,
+          speedMult: speedMult
+        });
+        syncSpotsUniform();
+        return true;
+      }
+
+      /* ------------------------------------------------------------
+         Lightweight Coarse Field Scan (16x28 = 448 samples):
+         - Computes exact burnedRatio (0..1)
+         - Collects true active perimeter points (d in [-0.032, 0.018])
+           for realistic frontier tongue growth & particle emission
+         ------------------------------------------------------------ */
+      function analyzeBurnProgressAndFrontier() {
+        frontierPoints.length = 0;
+        if (spots.length === 0) {
+          burnedRatio = 0.0;
+          return 0.0;
+        }
+
+        const cols = 15;
+        const rows = 27;
+        const aspect = stageW / stageH;
+        let burnedCount = 0;
+        const total = cols * rows;
+
+        // Slight frame jitter so frontier particle spawns never align to a rigid grid
+        const jx = (Math.random() - 0.5) * (0.7 / cols);
+        const jy = (Math.random() - 0.5) * (0.7 / rows);
+
+        for (let r = 0; r < rows; r++) {
+          const v = Math.min(0.995, Math.max(0.005, (r + 0.5) / rows + jy));
+          for (let c = 0; c < cols; c++) {
+            const u = Math.min(0.995, Math.max(0.005, (c + 0.5) / cols + jx));
+            const d = evalBurnFieldCpu(u, v, aspect);
+            if (d > 0.004) {
+              burnedCount++;
+            }
+            if (d > -0.036 && d < 0.022) {
+              frontierPoints.push({ u: u, v: v, d: d });
+            }
+          }
+        }
+
+        burnedRatio = burnedCount / total;
+        return Math.min(1.0, frontierPoints.length / 42);
+      }
+
+      /* ------------------------------------------------------------
+         Sprout Organic Secondary Burn Tongues Strictly Along Existing Perimeter
+         ------------------------------------------------------------ */
+      function maybeSpawnFrontierTongue(dt) {
+        const rate = BURN_CONFIG.BURN_FRONTIER_SPAWN_RATE;
+        if (rate <= 0 || spots.length === 0 || spots.length >= MAX_SPOTS || frontierPoints.length === 0) {
+          return;
+        }
+        if (burnedRatio > 0.90) return;
+
+        frontierSpawnTimer += dt * rate * 2.2;
+        if (frontierSpawnTimer < 1.0) return;
+        frontierSpawnTimer -= 1.0;
+
+        // Pick a real active edge point slightly biased toward upward flame creep
+        let chosen = null;
+        let bestScore = -999;
+        const tries = Math.min(5, frontierPoints.length);
+        for (let t = 0; t < tries; t++) {
+          const pt = frontierPoints[Math.floor(Math.random() * frontierPoints.length)];
+          // Prefer intact-side lip (d <= 0) and slight upward bias
+          const score = (1.0 - pt.v) * 0.35 + (pt.d <= 0.0 ? 0.3 : 0.0) + Math.random() * 0.5;
+          if (score > bestScore) {
+            bestScore = score;
+            chosen = pt;
+          }
+        }
+
+        if (chosen) {
+          // Ensure it isn't stacked identically on top of another recent spot
+          let tooClose = false;
+          for (let i = 0; i < spots.length; i++) {
+            const dist = Math.hypot((chosen.u - spots[i].x) * (stageW / stageH), chosen.v - spots[i].y);
+            if (dist < 0.055) {
+              tooClose = true;
+              break;
+            }
+          }
+          if (!tooClose) {
+            const speedVar = 0.84 + Math.random() * 0.34;
+            addBurnSpot(chosen.u, chosen.v, speedVar);
+          }
+        }
+      }
+
+      /* ------------------------------------------------------------
+         2D Particle System: Delicate Flame Wisps, Sparks & Burnt Ash Flakes
+         ------------------------------------------------------------ */
+      function emitFrontierParticles(dt) {
+        const density = BURN_CONFIG.BURN_PARTICLE_DENSITY;
+        if (density <= 0 || frontierPoints.length === 0 || isFullyBurned) return;
+
+        // Scale emission cleanly to active perimeter length
+        const perimeterFactor = Math.min(1.6, frontierPoints.length / 26);
+        particleSpawnAccum += dt * 42 * density * perimeterFactor;
+
+        const maxEmit = Math.min(6, Math.floor(particleSpawnAccum));
+        if (maxEmit <= 0) return;
+        particleSpawnAccum -= maxEmit;
+
+        for (let i = 0; i < maxEmit; i++) {
+          if (particles.length >= 130) break;
+          const pt = frontierPoints[Math.floor(Math.random() * frontierPoints.length)];
+          const px = pt.u * stageW + (Math.random() - 0.5) * 8;
+          const py = pt.v * stageH + (Math.random() - 0.5) * 8;
+
+          const roll = Math.random();
+          if (roll < 0.44) {
+            // 1. Delicate burnt paper ash flake (irregular tiny dark shard drifting & tumbling)
+            particles.push({
+              type: 'ash',
+              x: px,
+              y: py,
+              vx: (Math.random() - 0.45) * 28,
+              vy: -(12 + Math.random() * 26),
+              rot: Math.random() * Math.PI * 2,
+              vrot: (Math.random() - 0.5) * 5.2,
+              size: 1.8 + Math.random() * 3.4,
+              aspect: 0.42 + Math.random() * 0.5,
+              life: 0.9 + Math.random() * 1.15,
+              maxLife: 0,
+              wobblePhase: Math.random() * 6.28
+            });
+          } else if (roll < 0.80) {
+            // 2. Tiny glowing orange-gold rising ember spark
+            particles.push({
+              type: 'spark',
+              x: px,
+              y: py,
+              vx: (Math.random() - 0.5) * 24,
+              vy: -(28 + Math.random() * 44),
+              size: 0.9 + Math.random() * 1.5,
+              life: 0.35 + Math.random() * 0.55,
+              maxLife: 0,
+              hueMix: Math.random(),
+              wobblePhase: Math.random() * 6.28
+            });
+          } else {
+            // 3. Soft translucent upward-licking flame wisp
+            particles.push({
+              type: 'wisp',
+              x: px,
+              y: py,
+              vx: (Math.random() - 0.5) * 14,
+              vy: -(24 + Math.random() * 32),
+              size: 4.5 + Math.random() * 6.5,
+              life: 0.24 + Math.random() * 0.28,
+              maxLife: 0,
+              wobblePhase: Math.random() * 6.28
+            });
+          }
+          particles[particles.length - 1].maxLife = particles[particles.length - 1].life;
+        }
+      }
+
+      function updateAndRenderParticles(dt, now) {
+        pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        pCtx.clearRect(0, 0, stageW, stageH);
+
+        if (particles.length === 0) return;
+
+        const t = now * 0.004;
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life -= dt;
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          const ratio = p.life / p.maxLife;
+          const fadeIn = Math.min(1.0, (1.0 - ratio) * 5.0);
+          const alpha = ratio * fadeIn;
+
+          if (p.type === 'ash') {
+            p.x += (p.vx + Math.sin(t + p.wobblePhase) * 14) * dt;
+            p.y += p.vy * dt;
+            p.vy += 10 * dt; // slows upward rise and gently floats/drifts
+            p.rot += p.vrot * dt;
+
+            pCtx.save();
+            pCtx.translate(p.x, p.y);
+            pCtx.rotate(p.rot);
+            // Slight tumbling perspective squash
+            const tumble = 0.45 + 0.55 * Math.abs(Math.cos(p.rot * 1.4));
+            pCtx.scale(1, tumble);
+            pCtx.fillStyle = `rgba(26, 22, 19, ${(alpha * 0.72).toFixed(3)})`;
+            const w = p.size;
+            const h = p.size * p.aspect;
+            pCtx.beginPath();
+            pCtx.moveTo(-w * 0.6, -h * 0.4);
+            pCtx.lineTo(w * 0.5, -h * 0.6);
+            pCtx.lineTo(w * 0.7, h * 0.35);
+            pCtx.lineTo(-w * 0.35, h * 0.65);
+            pCtx.closePath();
+            pCtx.fill();
+            pCtx.restore();
+          } else if (p.type === 'spark') {
+            p.x += (p.vx + Math.sin(t * 2.2 + p.wobblePhase) * 16) * dt;
+            p.y += p.vy * dt;
+            p.vy -= 12 * dt;
+
+            const r = 255;
+            const g = Math.round(115 + ratio * 125 * (0.55 + 0.45 * p.hueMix));
+            const b = Math.round(24 + ratio * 95 * p.hueMix);
+            const a = Math.min(1.0, alpha * 1.25 * Math.min(1.2, BURN_CONFIG.BURN_EMBER_INTENSITY));
+
+            pCtx.save();
+            pCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+            pCtx.beginPath();
+            pCtx.arc(p.x, p.y, p.size * (0.45 + 0.55 * ratio), 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.restore();
+          } else if (p.type === 'wisp') {
+            p.x += (p.vx + Math.sin(t * 3.0 + p.wobblePhase) * 10) * dt;
+            p.y += p.vy * dt;
+
+            const rad = p.size * (0.55 + 0.45 * ratio);
+            const grad = pCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad);
+            const wispA = alpha * 0.34 * Math.min(1.25, BURN_CONFIG.BURN_EMBER_INTENSITY);
+            grad.addColorStop(0.0, `rgba(255, 224, 130, ${(wispA * 1.1).toFixed(3)})`);
+            grad.addColorStop(0.45, `rgba(245, 92, 20, ${(wispA * 0.72).toFixed(3)})`);
+            grad.addColorStop(1.0, 'rgba(158, 20, 7, 0)');
+
+            pCtx.save();
+            pCtx.globalCompositeOperation = 'screen';
+            pCtx.fillStyle = grad;
+            pCtx.beginPath();
+            pCtx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+            pCtx.fill();
+            pCtx.restore();
+          }
+        }
+      }
+
+      /* ============================================================
+         7. MAIN RENDER LOOP (60FPS WEBGL + PARTICLES + BATTERY PAUSE)
+         ============================================================ */
+      let rafId = null;
+      let startTime = performance.now();
+      let lastTime = startTime;
+      let postBurnSettleTimer = 0;
+
+      function renderWebGL(now) {
+        if (!gl || !glProgram) return;
+        const elapsed = (now - startTime) * 0.001;
+
+        pointerX += (targetPointerX - pointerX) * 0.045;
+        pointerY += (targetPointerY - pointerY) * 0.045;
+
+        gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+
+        if (isFullyBurned) return;
+
+        gl.useProgram(glProgram);
+        gl.uniform1f(uniforms.u_time, elapsed);
+        gl.uniform1f(uniforms.u_burnClock, burnClock);
+        gl.uniform1f(uniforms.u_aspect, stageW / stageH);
+        gl.uniform2f(uniforms.u_noiseSeed, noiseSeedX, noiseSeedY);
+        gl.uniform2f(uniforms.u_pointer, pointerX, pointerY);
+        gl.uniform1i(uniforms.u_spotCount, spots.length);
+        gl.uniform4fv(uniforms.u_spots, spotUniformArray);
+
+        gl.uniform1f(uniforms.u_spreadSpeed, BURN_CONFIG.BURN_SPREAD_SPEED);
+        gl.uniform1f(uniforms.u_edgeNoise, BURN_CONFIG.BURN_EDGE_NOISE);
+        gl.uniform1f(uniforms.u_edgeScale, BURN_CONFIG.BURN_EDGE_SCALE);
+        gl.uniform1f(uniforms.u_charRate, BURN_CONFIG.BURN_CHAR_RATE);
+        gl.uniform1f(uniforms.u_charDarkness, BURN_CONFIG.BURN_CHAR_DARKNESS);
+        gl.uniform1f(uniforms.u_charWidth, BURN_CONFIG.BURN_CHAR_WIDTH);
+        gl.uniform1f(uniforms.u_emberWidth, BURN_CONFIG.BURN_EMBER_WIDTH);
+        gl.uniform1f(uniforms.u_emberIntensity, BURN_CONFIG.BURN_EMBER_INTENSITY);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+
+      function tick(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) * 0.001));
+        lastTime = now;
+
+        let frontierEnergy = 0.0;
+
+        if (hasIgnited && !isFullyBurned) {
+          // Gentle acceleration after 65% burned so final corners clear swiftly and cleanly
+          const accel = 1.0 + smoothstep(0.65, 0.96, burnedRatio) * 1.15;
+          burnClock += dt * accel;
+
+          frontierEnergy = analyzeBurnProgressAndFrontier();
+          maybeSpawnFrontierTongue(dt);
+          emitFrontierParticles(dt);
+
+          // Harmonize top status bar colors once >70% burned onto grey layer
+          if (burnedRatio > 0.70 && statusBarEl) {
+            statusBarEl.classList.add('is-light-ground');
+          }
+
+          // Fade in subtle REPLAY button once >95% burned away
+          if (burnedRatio > 0.95 && replayBtn) {
+            replayBtn.classList.add('is-visible');
+          }
+
+          // Finish cleanly once 100% of samples burned & active rim has cleared
+          if (burnedRatio >= 0.998 && frontierPoints.length === 0) {
+            postBurnSettleTimer += dt;
+            if (postBurnSettleTimer > 0.35) {
+              isFullyBurned = true;
+              if (replayBtn) replayBtn.classList.add('is-visible');
+            }
+          } else {
+            postBurnSettleTimer = 0;
+          }
+        }
+
+        updateFireAudio(frontierEnergy, dt);
+        renderWebGL(now);
+        updateAndRenderParticles(dt, now);
+
+        // Save battery once fully burned and all floating ash flakes have vanished
+        if (isFullyBurned && particles.length === 0) {
+          rafId = null;
+          updateFireAudio(0, dt);
+          return;
+        }
+
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function ensureLoopRunning() {
+        if (rafId === null) {
+          lastTime = performance.now();
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      /* ============================================================
+         8. IGNITION INTERACTION & REPLAY RESET
+         ============================================================ */
+      function resetBurnExperience() {
+        spots.length = 0;
+        syncSpotsUniform();
+        particles.length = 0;
+        frontierPoints.length = 0;
+
+        noiseSeedX = 5.0 + Math.random() * 80.0;
+        noiseSeedY = 5.0 + Math.random() * 80.0;
+        burnClock = 0.0;
+        burnedRatio = 0.0;
+        hasIgnited = false;
+        isFullyBurned = false;
+        frontierSpawnTimer = 0.0;
+        particleSpawnAccum = 0.0;
+        postBurnSettleTimer = 0.0;
+
+        if (statusBarEl) statusBarEl.classList.remove('is-light-ground');
+        if (ignitePromptEl) ignitePromptEl.classList.remove('is-hidden');
+        if (replayBtn) replayBtn.classList.remove('is-visible');
+
+        ensureLoopRunning();
+      }
+
+      // Unified Pointer Event on WebGL canvas (smooth mobile & desktop without double-firing)
+      glCanvas.addEventListener('pointerdown', (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        if (isFullyBurned) return;
+
+        const rect = glCanvas.getBoundingClientRect();
+        const cssX = e.clientX - rect.left;
+        const cssY = e.clientY - rect.top;
+        const u = Math.max(0.0, Math.min(1.0, cssX / rect.width));
+        const v = Math.max(0.0, Math.min(1.0, cssY / rect.height));
+
+        // Subtle burst of initial sparks & wisps at exact tap position
+        if (BURN_CONFIG.BURN_PARTICLE_DENSITY > 0) {
+          const burst = Math.round(7 * BURN_CONFIG.BURN_PARTICLE_DENSITY);
+          for (let i = 0; i < burst; i++) {
+            particles.push({
+              type: i % 2 === 0 ? 'spark' : 'wisp',
+              x: cssX + (Math.random() - 0.5) * 10,
+              y: cssY + (Math.random() - 0.5) * 10,
+              vx: (Math.random() - 0.5) * 32,
+              vy: -(22 + Math.random() * 38),
+              size: i % 2 === 0 ? (1.1 + Math.random() * 1.4) : (5.5 + Math.random() * 5.0),
+              life: 0.28 + Math.random() * 0.42,
+              maxLife: 0,
+              hueMix: Math.random(),
+              wobblePhase: Math.random() * 6.28
+            });
+            particles[particles.length - 1].maxLife = particles[particles.length - 1].life;
+          }
+        }
+
+        if (!hasIgnited) {
+          hasIgnited = true;
+          if (ignitePromptEl) ignitePromptEl.classList.add('is-hidden');
+        }
+
+        if (soundEnabled) {
+          initFireAudio();
+          playPaperCrackle(1.0);
+        }
+
+        addBurnSpot(u, v, 0.96 + Math.random() * 0.12);
+        ensureLoopRunning();
+      });
+
+      // Replay button handler (stopPropagation so it never triggers an unintended burn)
+      if (replayBtn) {
+        ['pointerdown', 'mousedown', 'touchstart'].forEach((evt) => {
+          replayBtn.addEventListener(evt, (e) => e.stopPropagation(), { passive: false });
+        });
+        replayBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          resetBurnExperience();
+        });
+      }
+
+      // Gentle ambient light slit parallax before poster burns away
+      window.addEventListener('pointermove', (e) => {
+        if (isFullyBurned) return;
+        const rect = stageEl.getBoundingClientRect();
+        targetPointerX = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
+        targetPointerY = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
+      }, { passive: true });
+
+      /* ============================================================
+         9. RESPONSIVE RESIZING & FONT-READY BOOTSTRAP
+         ============================================================ */
+      function resizeStage(isInitial) {
+        try {
+          const rect = stageEl.getBoundingClientRect();
+          const newW = Math.max(280, Math.round(rect.width));
+          const newH = Math.max(480, Math.round(rect.height));
+          const newDpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          if (!isInitial && Math.abs(newW - stageW) < 4 && Math.abs(newH - stageH) < 4 && newDpr === dpr) {
+            return;
+          }
+
+          stageW = newW;
+          stageH = newH;
+          dpr = newDpr;
+
+          glCanvas.width = Math.floor(stageW * dpr);
+          glCanvas.height = Math.floor(stageH * dpr);
+          particleCanvas.width = Math.floor(stageW * dpr);
+          particleCanvas.height = Math.floor(stageH * dpr);
+
+          renderHeroPosterTexture();
+          uploadPosterTexture();
+
+          if (!isFullyBurned) {
+            renderWebGL(performance.now());
+          }
+        } catch (err) {
+          // Graceful resize fallback
+        }
+      }
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => resizeStage(false), 120);
+      }, { passive: true });
+
+      window.onload = function () {
+        populateLiteraryWall();
+        noiseSeedX = 5.0 + Math.random() * 80.0;
+        noiseSeedY = 5.0 + Math.random() * 80.0;
+
+        let started = false;
+        function boot() {
+          if (started) return;
+          started = true;
+          initWebGL();
+          resizeStage(true);
+          startTime = performance.now();
+          lastTime = startTime;
+          ensureLoopRunning();
+        }
+
+        if (document.fonts && document.fonts.ready) {
+          Promise.race([
+            document.fonts.ready,
+            new Promise((resolve) => setTimeout(resolve, 1600))
+          ]).then(boot);
+        } else {
+          boot();
+        }
+      };
+    })();
+  </script>
+</body>
+</html>
